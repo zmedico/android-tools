@@ -1,0 +1,53 @@
+{
+  "name": "Android Tools Build Helper",
+  "description": "Helps with building, testing, and managing the android-tools project",
+  "version": "1.0.0",
+  "capabilities": [
+    "Check build dependencies",
+    "Apply and manage patches",
+    "Run builds with different compilers",
+    "Verify vendor submodules",
+    "Generate source tarballs"
+  ],
+  "commands": {
+    "check-deps": {
+      "description": "Check if all required dependencies are installed",
+      "script": "pkg-config --exists libusb-1.0 libpcre2-8 libprotobuf libbrotlicommon libzstd liblz4 && which cmake gcc g++ go perl"
+    },
+    "build": {
+      "description": "Build android-tools with default configuration",
+      "script": "mkdir -p build && cd build && cmake .. && make -j$(nproc)"
+    },
+    "build-clang": {
+      "description": "Build android-tools using clang compiler",
+      "script": "mkdir -p build-clang && cd build-clang && CC=clang CXX=clang++ cmake .. && make -j$(nproc)"
+    },
+    "clean": {
+      "description": "Clean build artifacts",
+      "script": "rm -rf build build-clang"
+    },
+    "package": {
+      "description": "Generate source tarball for distribution",
+      "script": "mkdir -p build && cd build && cmake .. && make package_source"
+    },
+    "list-patches": {
+      "description": "List all available patches by component",
+      "script": "find patches -name '*.patch' | sort"
+    },
+    "verify-submodules": {
+      "description": "Check if all git submodules are properly initialized",
+      "script": "git submodule status"
+    }
+  },
+  "tools": [
+    "adb",
+    "fastboot",
+    "mke2fs.android",
+    "simg2img",
+    "img2simg",
+    "append2simg"
+  ],
+  "supported_platforms": [
+    "Linux (OpenSUSE, Arch, Ubuntu, Alpine)"
+  ]
+}
